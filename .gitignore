@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build outputs & packaged installers
+dist/
+release/
+
+# Downloaded Whisper tiny.en model & WASM runtime (53+ MB)
+# Recreate locally anytime with: npm run prepare:whisper
+assets/whisper/
+
+# Optional air-gapped USB bundle / local Ollama models
+offline-bundle/
+
+# Local databases & temp files
+*.db
+*.db.tmp
+*.sqlite
+*.sqlite-journal
+.tmp-*
+
+# Logs & environment files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

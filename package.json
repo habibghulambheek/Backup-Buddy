@@ -1,0 +1,87 @@
+{
+  "name": "backupbuddy",
+  "version": "1.0.0",
+  "description": "BackupBuddy — Lightweight, 100% offline personal AI desktop app powered by Ollama",
+  "author": "BackupBuddy",
+  "private": true,
+  "type": "commonjs",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev:renderer": "vite",
+    "build:renderer": "vite build",
+    "build": "tsc --noEmit && vite build",
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "dist": "npm run build && electron-builder --win nsis portable",
+    "prepare:whisper": "node scripts/download-whisper-assets.mjs"
+  },
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "lucide-react": "^0.469.0",
+    "marked": "^15.0.6",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  },
+  "build": {
+    "appId": "com.backupbuddy.offlineai",
+    "productName": "BackupBuddy",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/assets/*.wasm",
+      "electron/**/*",
+      "assets/**/*",
+      "!assets/whisper/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/whisper",
+        "to": "whisper"
+      }
+    ],
+    "extraMetadata": {
+      "main": "electron/main.js"
+    },
+    "asarUnpack": [
+      "node_modules/sql.js/dist/sql-wasm.wasm"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "artifactName": "BackupBuddy-Setup-${version}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "BackupBuddy",
+      "uninstallDisplayName": "BackupBuddy Offline AI",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "BackupBuddy-Portable-${version}.${ext}"
+    }
+  }
+}
